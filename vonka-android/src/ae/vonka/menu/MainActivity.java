@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
         web = new WebView(this);
         web.setBackgroundColor(0xFF232323);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);

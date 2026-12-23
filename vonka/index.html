@@ -187,7 +187,7 @@ legend{padding:0 0 .5rem;font-size:1.15rem}
 </div></div>
 
 <div id="welcome" role="button" tabindex="0" aria-label="Touch to see the menu">
-  <video id="promo" src="video/promo.mp4" muted loop autoplay playsinline preload="auto" aria-hidden="true"></video>
+  <video id="promo" src="video/promo.mp4" loop playsinline preload="auto" aria-hidden="true"></video>
   <img class="logo" src="img/logo.webp" alt="Vonka" width="1030" height="860">
   <div id="slides" aria-hidden="true"></div>
   <span class="foot"><span class="cta">Touch to see the menu</span>
@@ -316,11 +316,17 @@ setInterval(() => {
 
 /* Welcome video: loops until someone touches, restarts from the beginning on every return */
 const promo = $('promo');
-function playPromo() { promo.muted = true; try { promo.currentTime = 0; } catch {} promo.play().catch(() => {}); }
+// Plays with sound. The Android app always allows it; a browser may refuse until the first touch, so fall back to silent.
+function startPromo() {
+  promo.muted = false;
+  promo.play().catch(() => { if ($('welcome').hidden || document.hidden) return; promo.muted = true; promo.play().catch(() => {}); });
+}
+function playPromo() { try { promo.currentTime = 0; } catch {} startPromo(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) promo.pause(); else if (!$('welcome').hidden) startPromo(); });
 promo.addEventListener('playing', () => $('welcome').classList.add('video'));
 promo.addEventListener('error', () => $('welcome').classList.remove('video'));
 // Some displays pause video after sleep or a power dip; start it again.
-setInterval(() => { if (!$('welcome').hidden && promo.paused && !promo.error) promo.play().catch(() => {}); }, 3000);
+setInterval(() => { if (!$('welcome').hidden && !document.hidden && promo.paused && !promo.error) startPromo(); }, 3000);
 
 /* Welcome photos */
 $('slides').innerHTML = [12, 17, 21, 11, 24, 15, 31, 7].map((n, k) => `<img src="${photo(n)}" alt="" class="${k ? '' : 'on'}">`).join('');
