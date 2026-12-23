@@ -5,4 +5,5 @@
     <item name="android:windowBackground">@color/charcoal</item>
   </style>
   <color name="charcoal">#232323</color>
+  <color name="wine">#4b2030</color>
 </resources>
