@@ -8,7 +8,9 @@ import android.provider.Settings;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -49,6 +51,7 @@ public class MainActivity extends Activity {
             // Overrides an Android 8 method; no @Override because this builds against an older SDK.
             public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
         });
+        web.addJavascriptInterface(new Store(), "VonkaApp");
         setContentView(web);
         hideBars();
         open();
@@ -111,13 +114,31 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
     @Override public void onBackPressed() { /* guests cannot leave the menu */ }
 
-    /** Staff exit: seven quick taps in the top left corner open Android settings. */
+    /** Keeps the staff settings. Written to disk at once, so they survive a power cut, and kept across app updates. */
+    class Store {
+        @JavascriptInterface public String load() { return getSharedPreferences("menu", MODE_PRIVATE).getString("settings", ""); }
+        @JavascriptInterface public boolean save(String json) { return getSharedPreferences("menu", MODE_PRIVATE).edit().putString("settings", json).commit(); }
+        @JavascriptInterface public void androidSettings() {
+            runOnUiThread(new Runnable() { @Override public void run() { openAndroidSettings(); } });
+        }
+    }
+
+    private void openAndroidSettings() { startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+
+    /** The menu's own staff settings; if the page is not answering, Android settings instead. */
+    private void openStaffSettings() {
+        web.evaluateJavascript("window.openSettings ? openSettings() : false", new ValueCallback<String>() {
+            @Override public void onReceiveValue(String ok) { if (!"true".equals(ok)) openAndroidSettings(); }
+        });
+    }
+
+    /** Seven quick taps in the top left corner open the staff settings. */
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
             float corner = Math.min(web.getWidth(), web.getHeight()) * 0.12f;
             if (e.getX() < corner && e.getY() < corner) {
                 if (taps == 0 || e.getEventTime() - firstTap > 4000) { taps = 0; firstTap = e.getEventTime(); }
-                if (++taps == 7) { taps = 0; startActivity(new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true; }
+                if (++taps == 7) { taps = 0; openStaffSettings(); return true; }
             } else taps = 0;
         }
         return super.dispatchTouchEvent(e);
