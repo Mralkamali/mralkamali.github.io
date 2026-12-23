@@ -13,8 +13,10 @@
 @font-face{font-family:Pinyon;src:url(fonts/pinyon-script.woff2);font-display:block}
 :root{color-scheme:dark;--bg:#232323;--cream:#f0e9de;--blue:#9cb3d0;--line:#46505d;--wine:#5a2430;--u:.0335rem}
 /* One unit scales the whole screen: portrait kiosk, landscape TV or phone. */
-html{font-size:1.85vw;font-size:clamp(15px,1.85vw,48px)}
-@media(orientation:landscape){html{font-size:1.12vw;font-size:clamp(15px,min(1.12vw,2vh),48px)}}
+html{font-size:1.85vw}
+@media(orientation:landscape){html{font-size:1.12vw;font-size:min(1.12vw,2vh)}}
+/* Phones only: below this a fixed size. A display always gets the same picture whatever its Android zoom is. */
+@media(max-width:500px),(max-height:500px){html{font-size:15px}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -126,7 +128,7 @@ main::-webkit-scrollbar{display:none}
   #item .head{grid-area:2/2;padding:0 5rem 0 2rem;min-height:0}
   #item .opts{grid-area:3/2;padding:2.4rem 5rem 0 2rem;background:none;max-width:44rem}
 }
-@media(max-width:600px){
+@media(max-width:500px){
   .grid,.grid.few{grid-template-columns:1fr 1fr}.group{grid-column:span 2;grid-template-columns:1fr 1.25fr;gap:.8rem}.group .row{font-size:1.2rem}main,nav{padding-inline:1.1rem}
   .extra{font-size:1.2rem}#item .head .script{font-size:3.8rem}
   #item .head{padding:5.4rem 1.4rem 1rem;min-height:0}#item .opts{padding:1rem 1.4rem 1.4rem}
