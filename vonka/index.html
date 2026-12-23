@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vonka menu</title>
-<meta name="claude:search" content="Interactive touch-screen cafe menu for Vonka: coffee, V60 flavors, matcha, refreshers and desserts. Browse by category, open an item, pick options, and build a selection with a total to show at the counter. Dark charcoal look with script lettering and product photos.">
+<meta name="claude:search" content="Interactive touch-screen cafe menu for Vonka: coffee, V60 flavors, matcha, refreshers and desserts. A video plays until someone touches the screen; then guests browse by category and open an item to see its photo, description and price. Dark charcoal look with script lettering and product photos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#232323">
 <link rel="manifest" href="manifest.json">
@@ -25,9 +25,6 @@ button:focus,[role=button]:focus{outline:0}
 [role=button]{cursor:pointer}
 button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
 p{margin:0}
-.btn{min-height:3.4rem;padding:.6rem 1.8rem;border:1px solid var(--line);font-size:1.25rem;transition:transform .15s,background-color .2s}
-.btn:active{transform:scale(.97)}
-.btn.main{background:var(--cream);border-color:var(--cream);color:#232323}
 .script{font:3.4rem/1.15 Pinyon,cursive;color:var(--cream);margin:0;font-weight:400}
 
 /* Welcome */
@@ -75,53 +72,32 @@ main::-webkit-scrollbar{display:none}
 .group .row{font-size:1.5rem}
 .card .t{display:flex;justify-content:space-between;padding-top:.7rem;font-size:1.32rem;line-height:1.2;width:100%}
 .card .t b,.row b{font-weight:400;white-space:nowrap;flex:none;margin-left:.8rem}
-.count{position:absolute;top:.7rem;right:.7rem;min-width:2.2rem;height:2.2rem;padding:0 .5rem;border-radius:2rem;background:var(--wine);color:var(--cream);display:grid;place-items:center;font-size:1.1rem}
 .in>*{animation:in .35s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 .flavors{display:grid;gap:1.5rem;max-width:44rem;margin:auto}
 .flavors>.float::before{content:'';display:block;padding-top:69%}
 .group .float{transform:scale(1.06)}
 .row{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:3.35rem;text-align:left;font-size:1.65rem;border-bottom:1px solid #353a41}
-.row .count{position:static;margin-left:.8rem;display:inline-grid;vertical-align:middle}
-#bar{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2rem;border-top:1px solid var(--line);font-size:1.4rem;color:var(--cream)}
 
 /* Item */
-#item,#picks{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;background:#000}
+#item{position:fixed;top:0;right:0;bottom:0;left:0;z-index:3;background:#000}
 #item{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
-#item.open,#picks.open{animation:fade .25s ease-out}
+#item.open{animation:fade .25s ease-out}
 @keyframes fade{from{opacity:0}}
 .x{position:absolute;z-index:2;top:1.4rem;right:1.6rem;width:3.8rem;height:3.8rem;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0008}
 .x svg{width:1.4rem;stroke:var(--cream);stroke-width:1.5}
 #item .head{padding:6.5rem 3rem 1rem;min-height:20vh}
-#item .head .art{max-width:100%;margin-bottom:1rem}
-#item .head p{font-size:1.45rem;max-width:36ch;line-height:1.3}
+#item .head .art{max-width:100%;margin-bottom:1.5rem}
+#item .head .script{display:block;font-size:5.4rem;margin-bottom:1rem}
+#item .head p{font-size:1.6rem;max-width:36ch;line-height:1.3}
 #item .pic{height:100%;max-width:100%;margin:auto;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 82%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 82%,transparent);mask-composite:intersect}
-#item .opts{padding:1.4rem 3rem 2.6rem;display:grid;gap:1.3rem;background:linear-gradient(#0000,#000 1.4rem)}
-fieldset{border:0;margin:0;padding:0}
-legend{padding:0 0 .5rem;font-size:1.15rem}
-.choices{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.7rem}
-.choices button{min-height:3.6rem;border:1px solid var(--line);font-size:1.2rem;line-height:1.15;padding:.3rem;transition:background-color .2s}
-.choices small{display:block;font-size:1.05rem;opacity:.9}
-.choices [aria-pressed=true]{background:var(--wine);border-color:#a0697a;color:var(--cream)}
-.buy{display:flex;align-items:center;justify-content:space-between}
-.buy .price{white-space:nowrap;flex:none;font-size:2.1rem;color:var(--cream)}
-.buy .btn{flex:0 1 24rem;margin-left:1.2rem}
-
-/* Selection */
-#picks{background:var(--bg);display:flex;flex-direction:column;padding:6rem 3rem 2.6rem;padding:6rem max(3rem,calc(50vw - 24rem)) 2.6rem}
-#picks ul{list-style:none;margin:1.5rem 0 0;padding:0;overflow-y:auto;flex:0 1 auto;scrollbar-width:none}
-#picks li{display:grid;grid-template-columns:minmax(0,1fr) auto 4.6rem;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid #353a41;font-size:1.5rem;line-height:1.2}
-#picks li small{display:block;font-size:1.05rem;opacity:.85;margin-top:.2rem}
-#picks li>b{font-weight:400;text-align:right}
-.qty{display:flex;align-items:center}
-.qty button{width:3rem;height:3rem;border:1px solid var(--line);font-size:1.5rem;line-height:1}
-.qty span{width:2.6rem;text-align:center;color:var(--cream)}
-.total{display:flex;justify-content:space-between;font-size:2.1rem;color:var(--cream);padding:1.4rem 0 .4rem}
-.tell{font-size:1.35rem;margin:.6rem 0 2rem}
-.acts{display:grid;grid-template-columns:1fr 1.6fr;gap:1rem;margin-top:auto}
-
-#idle{position:fixed;top:0;right:0;bottom:0;left:0;z-index:4;background:#000c;display:grid;place-items:center}
-#idle div{background:var(--bg);border:1px solid var(--line);padding:3rem;text-align:center;display:grid;gap:1.6rem;justify-items:center;font-size:1.35rem;width:32rem;max-width:90vw}
+#item .opts{padding:1.4rem 3rem 2.6rem;background:linear-gradient(#0000,#000 1.4rem)}
+.price{font-size:2.8rem;line-height:1.1;color:var(--cream)}
+.extra{display:flex;justify-content:space-between;align-items:baseline;font-size:1.55rem;padding:.75rem 0;border-top:1px solid #353a41}
+.price+.extra{margin-top:1.3rem}
+.extra b{font-weight:400;white-space:nowrap;margin-left:1rem}
+.extras{max-width:104rem;margin:2.4rem auto 0;border-bottom:1px solid #353a41}
+.extras.few{max-width:46rem}
 
 @media(orientation:landscape) and (min-width:800px){
   /* The video is vertical: on a wide screen it stands beside the logo instead of being cropped */
@@ -140,7 +116,8 @@ legend{padding:0 0 .5rem;font-size:1.15rem}
   nav button+button{margin-left:2.2rem}
   main{padding:1.8rem 2.5rem 3rem}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .grid.few{grid-template-columns:repeat(3,minmax(0,1fr));max-width:72rem}
+  .grid.few{grid-template-columns:repeat(auto-fit,minmax(0,22rem));justify-content:center;max-width:72rem}
+  .extras.n3{max-width:68.8rem}
   .flavors{grid-template-columns:1fr 1fr;max-width:86rem;gap:4rem;align-items:center}
   .flavors>.float::before{padding-top:100%}
   .flavors .row{min-height:2.85rem;font-size:1.5rem}
@@ -148,12 +125,11 @@ legend{padding:0 0 .5rem;font-size:1.15rem}
   #item .pic{grid-area:1/1/5/2}
   #item .head{grid-area:2/2;padding:0 5rem 0 2rem;min-height:0}
   #item .opts{grid-area:3/2;padding:2.4rem 5rem 0 2rem;background:none;max-width:44rem}
-  #picks{padding-top:3rem}
 }
 @media(max-width:600px){
-  .grid,.grid.few{grid-template-columns:1fr 1fr}.group{grid-column:span 2;grid-template-columns:1fr 1.25fr;gap:.8rem}.group .row{font-size:1.2rem}main,nav{padding-inline:1.1rem}#bar{padding-inline:1.1rem;font-size:1.15rem}
-  #item .head{padding:5.4rem 1.4rem 1rem;min-height:0}#item .opts{padding:1rem 1.4rem 1.4rem}.buy .btn{padding-inline:1rem}.buy .price{font-size:1.5rem}
-  #picks{padding:5rem 1.4rem 1.4rem}#picks li{grid-template-columns:minmax(0,1fr) auto 3rem;gap:.6rem;font-size:1.25rem}.qty span{width:2rem}
+  .grid,.grid.few{grid-template-columns:1fr 1fr}.group{grid-column:span 2;grid-template-columns:1fr 1.25fr;gap:.8rem}.group .row{font-size:1.2rem}main,nav{padding-inline:1.1rem}
+  .extra{font-size:1.2rem}#item .head .script{font-size:3.8rem}
+  #item .head{padding:5.4rem 1.4rem 1rem;min-height:0}#item .opts{padding:1rem 1.4rem 1.4rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}#slides img{transform:none}}
 </style>
@@ -166,25 +142,9 @@ legend{padding:0 0 .5rem;font-size:1.15rem}
     <nav id="tabs" aria-label="Menu categories"></nav>
   </header>
   <main id="list"></main>
-  <div id="bar" hidden><span id="barText"></span><button class="btn main" id="openPicks">View selection</button></div>
 </div>
 
 <section id="item" role="dialog" aria-modal="true" aria-label="Item" hidden></section>
-
-<section id="picks" role="dialog" aria-modal="true" aria-labelledby="picksT" hidden>
-  <button class="x" data-close aria-label="Close"><svg viewBox="0 0 20 20" fill="none"><path d="M2 2l16 16M18 2L2 18"/></svg></button>
-  <h2 class="script" id="picksT">Your Selection</h2>
-  <ul id="lines"></ul>
-  <div class="total"><span>Total</span><span id="total"></span></div>
-  <p class="tell" id="tell"></p>
-  <div class="acts"><button class="btn" id="clear">Start over</button><button class="btn main" data-close>Add more</button></div>
-</section>
-
-<div id="idle" role="alertdialog" aria-labelledby="idleT" hidden><div>
-  <h2 class="script" id="idleT">Still choosing?</h2>
-  <p>Your selection clears in <span id="left">15</span> seconds.</p>
-  <button class="btn main" id="stay">Keep browsing</button>
-</div></div>
 
 <div id="welcome" role="button" tabindex="0" aria-label="Touch to see the menu">
   <video id="promo" src="video/promo.mp4" loop playsinline preload="auto" aria-hidden="true"></video>
@@ -197,26 +157,25 @@ legend{padding:0 0 .5rem;font-size:1.15rem}
 <script src="menu.js"></script>
 <script>
 {
-const IDLE = 60, IDLE_PICKS = 150, WARN = 15;            // seconds before the screen resets for the next guest
+const IDLE = 60;            // seconds without a touch before the video returns
 const $ = id => document.getElementById(id);
 const photo = n => `img/${n}.webp`;
 const crop = n => n >= 24 && n <= 27 ? '0%' : n >= 21 ? '60%' : '100%';
 const art = (id, name) => TITLES[id]
   ? `<img class="art" src="titles/${id}.webp" alt="${name}" style="width:calc(${TITLES[id]}*var(--u)*1.25)">`
   : `<span class="script">${name}</span>`;
-const closeIcon = document.querySelector('.x').innerHTML;
+const closeIcon = '<svg viewBox="0 0 20 20" fill="none"><path d="M2 2l16 16M18 2L2 18"/></svg>';
 const all = MENU.flatMap(c => c.items);
 
-let cat = MENU[0], cur = null, picks = [], last = Date.now(), slide = 0;
+let cat = MENU[0], last = Date.now(), slide = 0;
 
 /* Browse */
 // 'latte:Iced' names one version of an item; a plain id names the item itself
 const ref = r => { const [id, v] = r.split(':'), i = all.find(x => x.id === id); return { r, v, i, photo: v ? i.serve[v].photo : i.photo, name: v === 'Iced' ? 'Iced ' + i.name : i.name }; };
 const priceText = i => i.price === null ? '' : i.from ? `from ${i.from}` : i.price;
-const badge = x => { const n = picks.reduce((n, p) => n + (p.id === x.i.id && (!x.v || p.serve === x.v) ? p.qty : 0), 0); return n ? `<span class="count">${n}</span>` : ''; };
 const float = n => `<span class="float" style="--y:${crop(n)};--z:${n < 20 ? 1.2 : 1}"><img src="${photo(n)}" alt=""></span>`;
-const row = x => `<button class="row" data-item="${x.r}"><span>${x.name}${badge(x)}</span><b>${priceText(x.i)}</b></button>`;
-const card = x => `<div class="card" role="button" tabindex="0" data-item="${x.r}"><span class="ph">${float(x.photo)}${badge(x)}</span><span class="t"><span>${x.name}</span><b>${priceText(x.i)}</b></span></div>`;
+const row = x => `<button class="row" data-item="${x.r}"><span>${x.name}</span><b>${priceText(x.i)}</b></button>`;
+const card = x => `<div class="card" role="button" tabindex="0" data-item="${x.r}"><span class="ph">${float(x.photo)}</span><span class="t"><span>${x.name}</span><b>${priceText(x.i)}</b></span></div>`;
 
 $('tabs').innerHTML = MENU.map(c => `<button data-cat="${c.id}"><img src="titles/${c.id}.webp" alt="${c.name}"></button>`).join('');
 
@@ -227,60 +186,31 @@ function drawList(fresh) {
     ? `<div class="flavors${a}">${float(cat.photo)}<div>${cat.items.map(i => row(ref(i.id))).join('')}</div></div>`
     : `<div class="grid${cat.items.length < 5 ? ' few' : ''}${a}">${(cat.layout || cat.items.map(i => i.id)).map(b => b.rows
         ? `<div class="group">${float(b.photo)}<div>${b.rows.map(r => row(ref(r))).join('')}</div></div>` : card(ref(b))).join('')}</div>`;
+  const extras = (cat.items.some(i => i.milk) ? line('Milk Alternative: ' + MILK.names, '+' + MILK.price) : '')
+    + cat.items.filter(i => i.option && !i.option.total).map(i => line(i.name + ', Extra ' + i.option.choices[1][0], '+' + i.option.choices[1][1])).join('');
+  if (extras) $('list').insertAdjacentHTML('beforeend', `<div class="extras${cat.items.length < 5 ? ` few n${cat.items.length}` : ''}">${extras}</div>`);
   $('list').scrollTop = fresh ? 0 : top;
 }
 
-/* Item */
-const optsOf = i => [
-  i.serve && { label: 'Serve', choices: Object.keys(i.serve).map(k => [k, 0]) },
-  i.option, i.milk && MILK].filter(Boolean);
-const unit = () => cur.item.price === null ? null
-  : cur.item.price + optsOf(cur.item).reduce((s, o, n) => s + o.choices[cur.sel[n]][1], 0);
-
+/* Item: photo, description, price and the extras printed on the menu */
+const line = (t, p) => `<div class="extra"><span>${t}</span><b>${p}</b></div>`;
 function openItem(r) {
-  const { i: item, v } = ref(r);
-  cur = { item, sel: optsOf(item).map((o, n) => n === 0 && v ? o.choices.findIndex(c => c[0] === v) : 0) };
-  drawItem(); show('item'); $('item').querySelector('.x').focus({ preventScroll: true });
-}
-function drawItem() {
-  const i = cur.item, o = optsOf(i), v = i.serve ? i.serve[o[0].choices[cur.sel[0]][0]] : i, p = unit();
-  $('item').setAttribute('aria-label', i.name);
+  const { i, v, name, photo: n } = ref(r), w = v ? i.serve[v] : i, o = i.option;
+  $('item').setAttribute('aria-label', name);
   $('item').innerHTML = `<button class="x" data-close aria-label="Close">${closeIcon}</button>
-    <div class="head">${art(v.title || i.id, i.name)}<p>${v.desc || (i.prefix ? 'V60' : '')}</p></div>
-    <img class="pic" src="${photo(v.photo)}" alt="">
-    <div class="opts">${o.map((g, n) => `<fieldset><legend>${g.label}</legend><div class="choices">${g.choices.map(([t, x], k) =>
-      `<button data-g="${n}" data-k="${k}" aria-pressed="${cur.sel[n] === k}">${t}${x ? `<small>${g.total ? x : '+' + x}</small>` : ''}</button>`).join('')}</div></fieldset>`).join('')}
-    <div class="buy"><span class="price">${p === null ? 'Price at counter' : p + ' AED'}</span><button class="btn main" id="add">Add to selection</button></div></div>`;
-}
-function add() {
-  const i = cur.item, o = optsOf(i);
-  const note = o.map((g, n) => cur.sel[n] === 0 && g !== o.find(x => x.label === 'Serve') && !g.total ? '' :
-    g.label === 'Milk' ? g.choices[cur.sel[n]][0] + ' milk' : g.label === 'Extra' ? 'Extra peanut' : g.choices[cur.sel[n]][0]).filter(Boolean).join(', ');
-  const key = i.id + '|' + note, had = picks.find(p => p.key === key);
-  had ? had.qty++ : picks.push({ key, id: i.id, serve: i.serve && o[0].choices[cur.sel[0]][0], name: (i.prefix ? i.prefix + ' ' : '') + i.name, note, price: unit(), qty: 1 });
-  hide('item'); refresh();
-}
-
-/* Selection */
-function refresh() {
-  const n = picks.reduce((s, p) => s + p.qty, 0), t = picks.reduce((s, p) => s + p.qty * (p.price || 0), 0);
-  const open = picks.filter(p => p.price === null).map(p => p.name).join(', ');
-  $('bar').hidden = !n;
-  $('barText').textContent = `${n} ${n === 1 ? 'item' : 'items'}, ${t} AED`;
-  $('total').textContent = `${t} AED`;
-  $('tell').textContent = (open ? `${open} not included in the total; price at the counter. ` : '') + 'Show this screen at the counter to order.';
-  $('lines').innerHTML = picks.map((p, k) => `<li><span>${p.name}${p.note ? `<small>${p.note}</small>` : ''}</span>
-    <span class="qty"><button data-q="-1" data-n="${k}" aria-label="One less ${p.name}">−</button><span>${p.qty}</span><button data-q="1" data-n="${k}" aria-label="One more ${p.name}">+</button></span>
-    <b>${p.price === null ? '' : p.price * p.qty}</b></li>`).join('');
-  if (!n) hide('picks');
-  drawList();
+    <div class="head">${art(w.title || i.id, name)}<p>${w.desc || (i.prefix ? 'V60' : '')}</p></div>
+    <img class="pic" src="${photo(n)}" alt="">
+    <div class="opts">${o && o.total ? o.choices.map(c => line(c[0], c[1] + ' AED')).join('')
+      : `<div class="price">${i.price} AED</div>` + (o ? line('Extra ' + o.choices[1][0], '+' + o.choices[1][1]) : '')}
+      ${i.milk ? line('Milk Alternative: ' + MILK.names, '+' + MILK.price) : ''}</div>`;
+  show('item'); $('item').querySelector('.x').focus({ preventScroll: true });
 }
 
 const show = id => { $(id).hidden = false; $(id).classList.add('open'); };
 const hide = id => { $(id).hidden = true; $(id).classList.remove('open'); };
 
 function reset() {
-  picks = []; cat = MENU[0]; ['item', 'picks', 'idle'].forEach(hide); refresh(); drawList(true);
+  cat = MENU[0]; hide('item'); drawList(true);
   $('tabs').scrollLeft = 0; $('welcome').hidden = false; playPromo();
 }
 
@@ -288,30 +218,23 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button,[role=button]'); if (!b) return;
   const d = b.dataset;
   if (b.id === 'welcome') { b.hidden = true; $('promo').pause(); drawList(true); keepAwake(); }
-  else if (b.id === 'home' || b.id === 'clear') reset();
+  else if (b.id === 'home') reset();
   else if (d.cat) { cat = MENU.find(c => c.id === d.cat); drawList(true); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
   else if (d.item) openItem(d.item);
-  else if (d.g) { cur.sel[d.g] = +d.k; drawItem(); $('item').querySelector(`[data-g="${d.g}"][data-k="${d.k}"]`).focus({ preventScroll: true }); }
-  else if (b.id === 'add') add();
-  else if (b.id === 'openPicks') show('picks');
-  else if (d.q) { const p = picks[d.n]; p.qty += +d.q; if (!p.qty) picks.splice(d.n, 1); refresh(); }
-  else if ('close' in d) { hide('item'); hide('picks'); }
+  else if ('close' in d) hide('item');
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { hide('item'); hide('picks'); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide('item'); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('contextmenu', e => e.preventDefault());
 
 /* Return to the welcome screen when a guest walks away */
-const touch = () => { last = Date.now(); hide('idle'); };
-// Capture on click, so the tap that dismisses the warning cannot also press what is underneath.
+const touch = () => { last = Date.now(); };
 document.addEventListener('click', touch);
 document.addEventListener('keydown', touch);
 $('list').addEventListener('scroll', () => { last = Date.now(); }, { passive: true });
 setInterval(() => {
   if (!$('welcome').hidden) return;
-  const left = Math.ceil(($('picks').hidden ? IDLE : IDLE_PICKS) - (Date.now() - last) / 1000);
-  if (left <= 0) reset();
-  else if (left <= WARN && picks.length) { $('left').textContent = left; show('idle'); }
+  if (Date.now() - last > IDLE * 1000) reset();
 }, 500);
 
 /* Welcome video: loops until someone touches, restarts from the beginning on every return */
@@ -344,7 +267,7 @@ addEventListener('load', () => {
   for (const t in TITLES) preload.push(Object.assign(new Image(), { src: `titles/${t}.webp` }));
 });
 
-refresh(); drawList(true); keepAwake(); playPromo();
+drawList(true); keepAwake(); playPromo();
 }
 </script>
 </body>

@@ -1,7 +1,7 @@
 // Vonka menu data. Edit names, prices and descriptions here.
 // photo:  file number in img/        title: lettering file in titles/ (optional; falls back to a script font)
-// milk:   offers the +3 milk alternatives      price: null shows "Price at counter"
-const MILK = { label: 'Milk', choices: [['Regular', 0], ['Coconut', 3], ['Oat', 3], ['Almond', 3]] };
+// milk:   lists the milk alternatives on the item page
+const MILK = { names: 'Coconut, Oat, Almond', price: 3 };
 
 const MENU = [
   // layout: how the page is arranged. A list of items beside one photo, as in the printed menu. 'id:Hot' opens that version.
