@@ -50,7 +50,7 @@ const MENU = [
     { id: 'aseeda', name: 'Aseeda', price: 0, from: 32, photo: 24, desc: 'A traditional Emirati dessert with a warm, comforting sweetness.', option: { label: 'Pieces', total: true, choices: [['2 pcs', 32], ['4 pcs', 45], ['6 pcs', 58], ['12 pcs', 110]] } },
     { id: 'rocky-road', name: 'Rocky Road', price: 25, photo: 27, desc: 'Belgian chocolate mixed with marshmallows, biscuits, and Kinder pieces.' },
     { id: 'cookies', name: 'Milk Chocolate Cookies', price: 18, photo: 25, desc: 'Soft, chewy cookies with golden edges and rich, melted chocolate chunks.' },
-    { id: 'brownies', name: 'Brownies', price: null, photo: 26, desc: 'Rich, fudgy chocolate brownie with a soft, melt-in-your-mouth center, topped with a touch of sea salt.' },
+    { id: 'brownies', name: 'Brownies', price: 18, photo: 26, desc: 'Rich, fudgy chocolate brownie with a soft, melt-in-your-mouth center, topped with a touch of sea salt.' },
     { id: 'cinnamon-rolls', name: 'Cinnamon Rolls', price: 26, photo: 28, desc: 'Soft cinnamon rolls topped with a sweet glaze.' },
     { id: 'tiramisu', name: 'Tiramisu', price: 32, photo: 31, desc: 'Classic Italian dessert with espresso-soaked layers and mascarpone cream.' },
     { id: 'crunchy-latte', name: 'Crunchy Latte Cake', price: 32, photo: 29, desc: 'Coffee-infused cake with creamy layers and a crunchy finish.' },
