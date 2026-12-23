@@ -238,7 +238,7 @@ const tag = '<span class="tag">Offer</span>';
 const cost = f => f.sale === null ? Settings.fmt(f.price) : `<s>${Settings.fmt(f.price)}</s><span class="now">${Settings.fmt(f.sale)}</span>`;
 const onSale = r => Settings.prices(r).some(f => f.sale !== null);
 
-let cat = cats()[0], last = Date.now(), slide = 0;
+let cat = cats()[0], last = Date.now(), slide = 0, opened = 0;
 
 /* Browse */
 // 'latte:Iced' names one version of an item; a plain id names the item itself
@@ -280,7 +280,7 @@ function openItem(r) {
     <div class="opts">${p.length > 1 ? p.map(f => line(f.label, cost(f) + ' AED')).join('')
       : `<div class="price">${cost(p[0])} AED${p[0].sale === null ? '' : tag}</div>` + extraLine(i, '')}
       ${i.milk ? milkLine() : ''}</div>`;
-  show('item'); $('item').querySelector('.x').focus({ preventScroll: true });
+  opened = Date.now(); show('item'); $('item').querySelector('.x').focus({ preventScroll: true });
 }
 
 const show = id => { $(id).hidden = false; $(id).classList.add('open'); };
@@ -307,13 +307,14 @@ $('admin').addEventListener('scroll', () => { last = Date.now(); }, { passive: t
 
 document.addEventListener('click', e => {
   if (Settings.isOpen()) return;
+  // Any touch on the item page goes back to the menu; a double tap on the item itself does not close it straight away
+  if (e.target.closest('#item')) { if (Date.now() - opened > 400 || e.target.closest('[data-close]')) hide('item'); return; }
   const b = e.target.closest('button,[role=button]'); if (!b) return;
   const d = b.dataset;
   if (b.id === 'welcome') { b.hidden = true; $('promo').pause(); drawList(true); keepAwake(); }
   else if (b.id === 'home') reset();
   else if (d.cat) { cat = MENU.find(c => c.id === d.cat); drawList(true); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); }
   else if (d.item) openItem(d.item);
-  else if ('close' in d) hide('item');
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide('item'); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
