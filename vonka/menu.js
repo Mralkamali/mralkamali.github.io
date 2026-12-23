@@ -4,7 +4,14 @@
 const MILK = { label: 'Milk', choices: [['Regular', 0], ['Coconut', 3], ['Oat', 3], ['Almond', 3]] };
 
 const MENU = [
-  { id: 'coffee', name: 'Coffee', items: [
+  // layout: how the page is arranged. A list of items beside one photo, as in the printed menu. 'id:Hot' opens that version.
+  { id: 'coffee', name: 'Coffee', layout: [
+    'espresso', 'dirty-espresso', 'vonka-signature',
+    { photo: 7, rows: ['flat-white', 'cappuccino', 'latte:Hot', 'spanish-latte:Hot'] },
+    { photo: 8, rows: ['cortado', 'spanish-cortado', 'piccolo'] },
+    { photo: 11, rows: ['latte:Iced', 'spanish-latte:Iced'] },
+    'americano:Hot', 'americano:Iced', 'hot-chocolate',
+  ], items: [
     { id: 'espresso', name: 'Espresso', price: 15, photo: 10, desc: 'A rich, balanced shot with a smooth finish.' },
     { id: 'dirty-espresso', name: 'Dirty Espresso', price: 28, photo: 13, milk: true, desc: 'Creamy milk and cold foam topped with espresso and finished with a dusting of cocoa.' },
     { id: 'vonka-signature', name: 'Vonka Signature', price: 30, photo: 12, milk: true, desc: 'Blend of rich espresso and creamy milk, topped with a smooth vanilla cream foam.' },
@@ -14,14 +21,14 @@ const MENU = [
     { id: 'spanish-cortado', name: 'Spanish Cortado', price: 20, photo: 8, milk: true, desc: 'Bold, sweet, and velvety, made with double espresso, silky steamed milk, and sweetened condensed milk.' },
     { id: 'piccolo', name: 'Piccolo', price: 20, photo: 8, milk: true, desc: 'Small, smooth, and full of flavor, made with a single espresso and silky steamed milk.' },
     { id: 'spanish-latte', name: 'Spanish Latte', price: 26, milk: true, serve: {
-      Iced: { photo: 11, title: 'iced-spanish-latte', desc: 'Double espresso with chilled milk and sweetened condensed milk.' },
-      Hot: { photo: 7, title: 'spanish-latte', desc: 'Sweet, creamy, and indulgent, made with double espresso, silky steamed milk, and sweetened condensed milk.' } } },
+      Hot: { photo: 7, title: 'spanish-latte', desc: 'Sweet, creamy, and indulgent, made with double espresso, silky steamed milk, and sweetened condensed milk.' },
+      Iced: { photo: 11, title: 'iced-spanish-latte', desc: 'Double espresso with chilled milk and sweetened condensed milk.' } } },
     { id: 'latte', name: 'Latte', price: 26, milk: true, serve: {
-      Iced: { photo: 11, title: 'iced-latte', desc: 'Double espresso with chilled milk over ice.' },
-      Hot: { photo: 7, title: 'latte', desc: 'Smooth, creamy, and balanced, made with double espresso and perfectly steamed milk.' } } },
+      Hot: { photo: 7, title: 'latte', desc: 'Smooth, creamy, and balanced, made with double espresso and perfectly steamed milk.' },
+      Iced: { photo: 11, title: 'iced-latte', desc: 'Double espresso with chilled milk over ice.' } } },
     { id: 'americano', name: 'Americano', price: 22, serve: {
-      Iced: { photo: 14, title: 'iced-americano', desc: 'Double espresso poured over ice for a smooth, refreshing finish.' },
-      Hot: { photo: 9, title: 'americano', desc: 'Espresso diluted with water for a clean, bold coffee.' } } },
+      Hot: { photo: 9, title: 'americano', desc: 'Espresso diluted with water for a clean, bold coffee.' },
+      Iced: { photo: 14, title: 'iced-americano', desc: 'Double espresso poured over ice for a smooth, refreshing finish.' } } },
     { id: 'hot-chocolate', name: 'Hot Chocolate', price: 30, photo: 6, desc: 'Rich, creamy hot chocolate made with premium Belgian chocolate.' },
   ] },
   // A category with one photo and many flavors shows as a photo beside a list.
